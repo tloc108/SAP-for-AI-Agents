@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standard Agent Protocol</title>
+<meta name="claude:search" content="Landing page for the Standard Agent Protocol (SAP), an open contract that lets any AI agent be discovered, run and validated the same way. A metro-map illustration shows agent frameworks merging into one line, followed by the three endpoints, a compliance checker, a quickstart and a roadmap. Open-source project website, developer tool homepage.">
+<meta name="description" content="SAP is a small, open, testable contract that lets any AI agent, built with any framework, be discovered, run and validated the same way.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: an open-source launch page, confident and plain
+   IDEA a metro map: every framework is its own line, and they all merge onto one SAP line
+   PICTURE framework lines bending at 45 degrees into one thick trunk that stops at manifest, run, health, then any platform
+   COLOUR white, black trunk, line colours red, blue, amber, green; night #0e1116
+   TYPE Figtree 800 for display, Figtree for text, JetBrains Mono for code
+   LAYOUT laptop: title across the top, map full width beneath; phone: title, then the map turned vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#0b0d10,#f2f4f7);--soft:light-dark(#4a5260,#a9b1bd);--rule:light-dark(#e3e6ea,#262c35);--panel:light-dark(#f5f6f8,#161b22);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--grey:light-dark(#8a8f98,#6b727c);--term:#0b0d10}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6vw,72px)}
+h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:14px}
+h3{font-size:21px;margin-bottom:8px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--soft)}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+code{overflow-wrap:anywhere}
+pre{overflow-x:auto;margin:0}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;margin-right:auto}
+.logo svg{flex:none}
+nav a.l{text-decoration:none;color:var(--soft);font-weight:500;padding:8px 0}
+nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:15px}
+.hero{display:grid;gap:28px}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.fig{position:relative;min-height:380px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Figtree,system-ui,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.note{font-size:14px;color:var(--soft)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:22px;display:flex;flex-direction:column}
+.card pre{margin-top:auto;background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:14px;line-height:1.5}
+.ep{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-family:"JetBrains Mono",monospace;font-weight:600;font-size:15px}
+.dot{width:18px;height:18px;border-radius:50%;border:4px solid var(--ink);background:var(--bg);flex:none}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;color:#fff}
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.term{background:var(--term);color:#e8ecf1;border-radius:14px;padding:18px 20px;line-height:1.7;box-shadow:0 1px 0 #ffffff10 inset}
+.term .bar{display:flex;gap:7px;margin-bottom:12px}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#3a414c}
+.ok{color:#3ddc84}.dim{color:#8b95a3}.pr{color:#7fb0ff}
+.green{background:var(--green);color:#fff}
+.green .btn{border-color:#fff;color:#fff}
+.green .btn.solid{background:#fff;color:#063d23}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:700}
+td:first-child{font-weight:700;width:28%}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+.step{border-top:4px solid var(--ink);padding-top:16px}
+.cmd{position:relative;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 56px 14px 14px;margin-top:10px}
+.cmd button{position:absolute;top:8px;right:8px;min-width:44px;min-height:36px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:8px;font:600 13px Figtree,sans-serif;cursor:pointer}
+.road{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.road li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--rule);align-items:start}
+.road .st{width:22px;height:22px;border-radius:50%;border:4px solid var(--ink);margin-top:2px;background:var(--bg)}
+.road .done .st{background:var(--ink)}
+.road small{display:block;color:var(--soft);font-size:15px}
+footer{border-top:1px solid var(--rule)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer a{color:var(--soft)}
+@media(max-width:900px){.hero-top,.split{grid-template-columns:minmax(0,1fr)}.grid3,.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a.l.opt{display:none}.fig{min-height:520px}table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:4px 0;width:auto}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft);font-weight:500}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Standard Agent Protocol home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 8h8l8 7h8" fill="none" stroke="#e6261f" stroke-width="4"/><path d="M3 22h8l8-7" fill="none" stroke="#0a5cff" stroke-width="4"/><circle cx="19" cy="15" r="4.5" fill="var(--bg)" stroke="currentColor" stroke-width="3"/></svg>
+      <span>Standard Agent Protocol</span>
+    </a>
+    <a class="l opt" href="#endpoints">Protocol</a>
+    <a class="l opt" href="#validate">Validator</a>
+    <a class="l opt" href="#start">Quickstart</a>
+    <a class="btn sm" href="https://github.com/tloc108/SAP-for-AI-Agents">GitHub</a>
+  </div>
+</nav>
+
+<header class="band" id="top">
+  <div class="wrap hero">
+    <div class="hero-top">
+      <h1>Every AI agent, one line to ride.</h1>
+      <div>
+        <p class="lead">LangChain, CrewAI, AutoGen, ADK or your own code: wrap it in three small HTTP endpoints and any platform can discover, run and audit it. No new framework, no lock-in.</p>
+        <div class="ctas">
+          <a class="btn solid" href="#start">Get started</a>
+          <a class="btn" href="https://github.com/tloc108/SAP-for-AI-Agents/blob/main/SPEC.md">Read the spec</a>
+        </div>
+      </div>
+    </div>
+    <div class="fig" role="img" aria-label="Metro map: framework lines for LangChain, CrewAI, AutoGen, ADK and custom code merge into one SAP line, which stops at manifest, run and health before reaching any SAP platform."><svg id="map"></svg></div>
+  </div>
+</header>
+
+<section class="band" id="endpoints" style="border-top:1px solid var(--rule)">
+  <div class="wrap">
+    <h2>Three endpoints. That is the whole contract.</h2>
+    <p class="lead">SAP standardizes the envelope around an agent, not how it thinks. Keep your stack; expose these.</p>
+    <div class="grid3" style="margin-top:28px">
+      <div class="card">
+        <div class="ep"><span class="dot"></span><span class="tag" style="background:var(--blue)">GET</span>/agent/manifest</div>
+        <h3>Who are you?</h3>
+        <p>A standard description of the agent: id, version, tools, accepted input and output types, auth.</p>
+        <pre>{
+  "agent_id": "invoice-extractor",
+  "version": "1.2.0",
+  "capabilities": {
+    "tools": [{"name": "pdf_reader"}],
+    "output_types": ["application/json"]
+  }
+}</pre>
+      </div>
+      <div class="card">
+        <div class="ep"><span class="dot"></span><span class="tag" style="background:var(--red)">POST</span>/agent/run</div>
+        <h3>Do this task.</h3>
+        <p>Send an objective, get a standard result back with a step-by-step log of every tool call.</p>
+        <pre>{
+  "run_id": "a1b2",
+  "status": "completed",
+  "result": {"mime_type": "text/plain",
+             "content": "..."},
+  "log": [{"step": 1, "tool": "web_search"}]
+}</pre>
+      </div>
+      <div class="card">
+        <div class="ep"><span class="dot"></span><span class="tag" style="background:var(--green)">GET</span>/agent/health</div>
+        <h3>Are you up?</h3>
+        <p>A liveness probe for load balancers, Kubernetes and uptime monitors. Errors everywhere share one shape.</p>
+        <pre>{"status": "ok",
+ "agent_id": "invoice-extractor",
+ "version": "1.2.0"}
+
+{"error": {"code": "invalid_request",
+           "message": "..."}}</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="validate" style="background:var(--panel)">
+  <div class="wrap split">
+    <div>
+      <h2>Compliance you can prove, not promise.</h2>
+      <p class="lead">Point the validator at any running agent. It checks the manifest, the run contract, error handling and auth against the published JSON Schemas.</p>
+      <p>Green means any SAP-aware platform can host it. Passing projects can show the badge in their README.</p>
+      <p style="margin-top:18px"><img alt="SAP v1.0 compliant badge" width="148" height="20" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='148' height='20'%3E%3Crect width='36' height='20' rx='3' fill='%23555'/%3E%3Crect x='33' width='115' height='20' rx='3' fill='%232ea44f'/%3E%3Crect x='33' width='6' height='20' fill='%232ea44f'/%3E%3Cg fill='%23fff' font-family='Verdana,sans-serif' font-size='11'%3E%3Ctext x='7' y='14'%3ESAP%3C/text%3E%3Ctext x='43' y='14'%3Ev1.0 compliant%3C/text%3E%3C/g%3E%3C/svg%3E"></p>
+    </div>
+    <div class="term" aria-label="Validator output">
+      <div class="bar"><i></i><i></i><i></i></div>
+<pre><span class="pr">$</span> python sap_validate.py agent http://localhost:8080
+<span class="ok">[PASS]</span> MUST   GET /agent/manifest returns 200 JSON
+<span class="ok">[PASS]</span> MUST   Manifest matches SAP manifest schema
+<span class="ok">[PASS]</span> SHOULD GET /agent/health returns 200
+<span class="ok">[PASS]</span> MUST   POST /agent/run returns 200 JSON
+<span class="ok">[PASS]</span> MUST   Run response matches run-response schema
+<span class="ok">[PASS]</span> SHOULD Run response echoes caller run_id
+<span class="ok">[PASS]</span> MUST   Invalid run request rejected with 400
+<span class="ok">[PASS]</span> MUST   Error body matches SAP error schema
+
+<span class="ok">SAP-COMPLIANT: 6/6 required checks passed</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>What changes for your team</h2>
+    <div class="scroll" style="margin-top:20px">
+      <table class="stack">
+        <thead><tr><th></th><th>Without a shared contract</th><th>With SAP</th></tr></thead>
+        <tbody id="cmp"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Built to sit beside MCP and A2A</h2>
+    <p class="lead">SAP is deliberately small, and it fills the gap between the two.</p>
+    <div class="grid3" style="margin-top:24px">
+      <div><h3 style="color:var(--blue)">MCP</h3><p>Standardizes how a model calls tools. An SAP agent can use MCP tools inside.</p></div>
+      <div><h3>SAP</h3><p>Standardizes how a platform deploys, calls and audits a whole agent: one request, one result, one log.</p></div>
+      <div><h3 style="color:var(--red)">A2A</h3><p>Targets rich agent-to-agent conversations. Export from an SAP manifest to an A2A Agent Card is on the roadmap.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="start">
+  <div class="wrap">
+    <h2>Run the reference agent in two minutes</h2>
+    <p class="lead">Python 3.10 or newer. Docker works too.</p>
+    <div class="steps" style="margin-top:26px">
+      <div class="step"><h3>1. Clone and install</h3>
+        <div class="cmd"><pre>git clone https://github.com/tloc108/SAP-for-AI-Agents.git
+cd SAP-for-AI-Agents
+pip install -r requirements.txt</pre><button type="button">Copy</button></div></div>
+      <div class="step"><h3>2. Start the agent</h3>
+        <div class="cmd"><pre>python agent_app.py</pre><button type="button">Copy</button></div>
+        <div class="cmd"><pre>curl -X POST localhost:8080/agent/run \
+ -H 'Content-Type: application/json' \
+ -d '{"objective":"latest AI framework"}'</pre><button type="button">Copy</button></div></div>
+      <div class="step"><h3>3. Validate</h3>
+        <div class="cmd"><pre>python sap_validate.py agent http://localhost:8080</pre><button type="button">Copy</button></div>
+        <p class="note" style="margin-top:12px">To wrap your own agent, replace one function in <code>agent_app.py</code> and edit <code>manifest.yaml</code>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="border-top:1px solid var(--rule)">
+  <div class="wrap split" style="align-items:start">
+    <div><h2>Where the line goes next</h2><p class="lead">The protocol grows by small, backwards-compatible minor versions. Proposals are open on GitHub.</p></div>
+    <ul class="road" id="road"></ul>
+  </div>
+</section>
+
+<section class="band green">
+  <div class="wrap split">
+    <h2 style="margin:0">Make your agent SAP-compliant this afternoon.</h2>
+    <div class="ctas" style="margin:0">
+      <a class="btn solid" href="https://github.com/tloc108/SAP-for-AI-Agents">Star on GitHub</a>
+      <a class="btn" href="https://github.com/tloc108/SAP-for-AI-Agents/blob/main/CONTRIBUTING.md">Propose a change</a>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <strong>Standard Agent Protocol</strong>
+    <a href="https://github.com/tloc108/SAP-for-AI-Agents/blob/main/SPEC.md">Spec</a>
+    <a href="https://github.com/tloc108/SAP-for-AI-Agents">GitHub</a>
+    <a href="https://github.com/tloc108/SAP-for-AI-Agents/issues">Issues and contact</a>
+    <a href="https://github.com/tloc108/SAP-for-AI-Agents/blob/main/LICENSE">Apache-2.0</a>
+    <span class="note" style="flex-basis:100%">An independent open-source initiative, not affiliated with SAP SE.</span>
+  </div>
+</footer>
+
+<script>
+{
+  const cmp = [
+    ["Adding a new agent", "Read its docs and write a custom adapter", "Point the platform at its URL"],
+    ["Switching frameworks", "Rewrite every caller", "Nothing changes upstream"],
+    ["Auditing what it did", "Framework-specific logs, if any", "A standard log of every tool call"],
+    ["Proving compatibility", "Trust the vendor", "A pass/fail validator report"],
+    ["Handling failures", "Different error shapes per agent", "One error schema and status codes"]
+  ];
+  document.getElementById("cmp").innerHTML = cmp.map(r =>
+    `<tr><td>${r[0]}</td><td data-l="Without a shared contract">${r[1]}</td><td data-l="With SAP">${r[2]}</td></tr>`).join("");
+
+  const road = [
+    [1, "v1.0 spec and JSON Schemas", "Manifest, run request and response, errors"],
+    [1, "Reference agent and conformance validator", "Flask agent, Docker image, CI"],
+    [0, "Streaming and async runs", "Server-Sent Events, 202 plus polling"],
+    [0, "pip package and TypeScript SDK", "Wrap an agent in a few lines"],
+    [0, "Bridges to MCP and A2A", "Export a manifest as an MCP server or Agent Card"],
+    [0, "Public registry of compliant agents", "Search agents by capability"]
+  ];
+  document.getElementById("road").innerHTML = road.map(r =>
+    `<li class="${r[0] ? "done" : ""}"><span class="st" aria-hidden="true"></span><div><strong>${r[1]}</strong><small>${r[0] ? "Shipped. " : "Planned. "}${r[2]}</small></div></li>`).join("");
+
+  document.querySelectorAll(".cmd button").forEach(b => b.addEventListener("click", async () => {
+    const text = b.parentElement.querySelector("pre").textContent;
+    try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; }
+    catch (e) { b.textContent = "Select"; const r = document.createRange(); r.selectNodeContents(b.parentElement.querySelector("pre")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    setTimeout(() => { b.textContent = "Copy"; }, 1600);
+  }));
+
+  const lines = [
+    ["LangChain", "var(--red)"], ["CrewAI", "var(--blue)"], ["AutoGen", "var(--amber)"],
+    ["ADK", "var(--green)"], ["Your own code", "var(--grey)"]
+  ];
+  const stops = [["/agent/manifest", "discover"], ["/agent/run", "execute"], ["/agent/health", "monitor"]];
+  const s = document.getElementById("map");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight;
+    if (!W || !H) return;
+    const vert = W < 560;
+    // u runs along the direction of travel, v across it
+    const L = vert ? H : W, A = vert ? W : H;
+    const P = (u, v) => vert ? `${v.toFixed(1)},${u.toFixed(1)}` : `${u.toFixed(1)},${v.toFixed(1)}`;
+    const XY = (u, v) => vert ? [v, u] : [u, v];
+    const u0 = vert ? 54 : 130, uJ = L * (vert ? 0.40 : 0.40), uEnd = L - (vert ? 40 : 70);
+    const vc = vert ? A * 0.34 : A * 0.5;
+    const span = vert ? A - 40 : A - 70;
+    const vStart = i => (vert ? 20 : 35) + span * i / (lines.length - 1);
+    const lw = vert ? 9 : 11;
+    let out = "";
+    lines.forEach(([name, col], i) => {
+      const v = vStart(i), dv = Math.abs(v - vc), uB = uJ - dv - 10;
+      out += `<path d="M${P(u0 - (vert ? 24 : 0), v)} L${P(Math.max(uB, u0), v)} L${P(uJ - 10, vc)} L${P(uJ, vc)}" fill="none" stroke="${col}" stroke-width="${lw}" stroke-linejoin="round" stroke-linecap="round"/>`;
+      const [x, y] = XY(u0 - (vert ? 24 : 0), v);
+      if (vert) {
+        const ty = i % 2 ? 26 : 12;
+        const anc = i === 0 ? "start" : i === lines.length - 1 ? "end" : "middle", tx = i === 0 ? x - 6 : i === lines.length - 1 ? x + 6 : x;
+        out += `<text x="${tx}" y="${ty}" text-anchor="${anc}" font-size="13" font-weight="700" fill="var(--ink)">${name === "Your own code" ? "Yours" : name}</text>`;
+      } else {
+        out += `<text x="${x - 14}" y="${y + 5}" text-anchor="end" font-size="15" font-weight="700" fill="var(--ink)">${name}</text>`;
+      }
+    });
+    const trunk = `M${P(uJ, vc)} L${P(uEnd, vc)}`;
+    out += `<path id="trunk" d="${trunk}" fill="none" stroke="var(--ink)" stroke-width="${lw + 9}" stroke-linecap="round"/>`;
+    const [jx, jy] = XY(uJ, vc);
+    out += `<circle cx="${jx}" cy="${jy}" r="${lw + 6}" fill="var(--bg)" stroke="var(--ink)" stroke-width="6"/>`;
+    const jl = vert ? [jx + 26, jy + 5, "start"] : [jx, jy + 46, "middle"];
+    out += `<text x="${jl[0]}" y="${jl[1]}" text-anchor="${jl[2]}" font-size="16" font-weight="800" fill="var(--ink)">SAP</text>`;
+    stops.forEach(([path, verb], k) => {
+      const u = uJ + (uEnd - uJ) * (k + 1) / (stops.length + 1);
+      const [x, y] = XY(u, vc);
+      out += `<rect x="${x - (vert ? 14 : 4)}" y="${y - (vert ? 4 : 14)}" width="${vert ? 28 : 8}" height="${vert ? 8 : 28}" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>`;
+      if (vert) {
+        out += `<text x="${x + 26}" y="${y - 2}" font-size="14" font-weight="700" font-family="JetBrains Mono,monospace" fill="var(--ink)">${path}</text><text x="${x + 26}" y="${y + 16}" font-size="13" fill="var(--soft)">${verb}</text>`;
+      } else {
+        const up = k % 2 === 0, ty = up ? y - 30 : y + 40;
+        out += `<text x="${x}" y="${ty}" text-anchor="middle" font-size="15" font-weight="700" font-family="JetBrains Mono,monospace" fill="var(--ink)">${path}</text><text x="${x}" y="${ty + (up ? -20 : 20)}" text-anchor="middle" font-size="14" fill="var(--soft)">${verb}</text>`;
+      }
+    });
+    const [ex, ey] = XY(uEnd, vc);
+    out += `<circle cx="${ex}" cy="${ey}" r="${lw + 8}" fill="var(--ink)"/><circle cx="${ex}" cy="${ey}" r="${lw - 2}" fill="var(--bg)"/>`;
+    const el = vert ? [ex + 30, ey + 5, "start", "Any SAP platform"] : [ex, ey + 50, "end", "Any SAP platform"];
+    out += `<text x="${el[0]}" y="${el[1]}" text-anchor="${el[2]}" font-size="16" font-weight="800" fill="var(--ink)">${el[3]}</text>`;
+    if (!reduce) {
+      out += `<circle r="${lw - 3}" fill="var(--amber)" stroke="var(--ink)" stroke-width="3"><animateMotion dur="4.5s" repeatCount="indefinite" path="${trunk}"/></circle>`;
+    }
+    s.innerHTML = out;
+  };
+  const ro = new ResizeObserver(draw);
+  ro.observe(s);
+  if (document.fonts) document.fonts.ready.then(draw);
+}
+</script>
+</body>
+</html>
