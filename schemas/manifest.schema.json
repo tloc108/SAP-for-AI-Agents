@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/tloc108/SAP-for-AI-Agents/schemas/manifest.schema.json",
+  "title": "SAP Agent Manifest",
+  "description": "Standard Agent Protocol (SAP) v1.0 agent manifest.",
+  "type": "object",
+  "required": ["protocol_version", "agent_id", "version", "display_name", "description", "capabilities"],
+  "properties": {
+    "protocol_version": {
+      "description": "SAP protocol version this manifest conforms to (semver).",
+      "type": "string",
+      "pattern": "^1\\.[0-9]+\\.[0-9]+$"
+    },
+    "agent_id": {
+      "description": "Stable, globally unique, URL-safe identifier.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,62}[a-z0-9]$"
+    },
+    "version": {
+      "description": "Version of this agent implementation (semver).",
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([-+][0-9A-Za-z.-]+)?$"
+    },
+    "display_name": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "description": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "author": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "email": { "type": "string", "format": "email" }
+      },
+      "additionalProperties": false
+    },
+    "license": { "type": "string", "description": "SPDX license identifier." },
+    "homepage": { "type": "string", "format": "uri" },
+    "tags": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "execution": {
+      "type": "object",
+      "properties": {
+        "framework": { "type": "string", "description": "Underlying framework, e.g. custom_python, langchain, autogen, crewai." },
+        "entrypoint": { "type": "string", "description": "Command that starts the agent server." },
+        "runtime_env": { "type": "string", "description": "Runtime or container image, e.g. python:3.11." },
+        "timeout_seconds": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": true
+    },
+    "capabilities": {
+      "type": "object",
+      "required": ["tools", "input_types", "output_types"],
+      "properties": {
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "description"],
+            "properties": {
+              "name": { "type": "string", "pattern": "^[a-zA-Z0-9_-]{1,64}$" },
+              "description": { "type": "string", "minLength": 1 },
+              "schema": { "type": "object", "description": "JSON Schema for the tool's input." }
+            },
+            "additionalProperties": false
+          }
+        },
+        "input_types": { "$ref": "#/$defs/mimeList" },
+        "output_types": { "$ref": "#/$defs/mimeList" },
+        "streaming": { "type": "boolean", "default": false }
+      },
+      "additionalProperties": false
+    },
+    "auth": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["none", "bearer"] }
+      },
+      "additionalProperties": false
+    }
+  },
+  "patternProperties": {
+    "^x-": {}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "mimeList": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^[a-z]+/[a-zA-Z0-9.+-]+$" },
+      "uniqueItems": true
+    }
+  }
+}

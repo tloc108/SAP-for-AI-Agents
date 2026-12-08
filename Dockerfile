@@ -1,22 +1,24 @@
-# Start from the official Python image recommended for development
 FROM python:3.11-slim
 
-# Set the working directory inside the container
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PORT=8080
+
 WORKDIR /app
 
-# Copy the dependency file first to optimize Docker caching
+# Install dependencies first to take advantage of layer caching
 COPY requirements.txt .
-
-# Install the Python dependencies (Flask, etc.)
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy all the rest of your application code into the container
-# This includes agent_app.py and manifest.yaml
 COPY . .
 
-# Expose the port that the Flask app will listen on (default is 5000)
-EXPOSE 5000
+# Run as an unprivileged user
+RUN useradd --create-home --uid 10001 sap && chown -R sap /app
+USER sap
 
-# Define the command to run when the container starts
-# This command starts your Flask web server
-CMD ["python3", "agent_app.py"]
+EXPOSE 8080
+
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s \
+  CMD python -c "import os,urllib.request; urllib.request.urlopen(f'http://127.0.0.1:{os.environ.get(\"PORT\",\"8080\")}/agent/health')" || exit 1
+
+CMD ["sh", "-c", "exec gunicorn --bind 0.0.0.0:${PORT} --workers 2 --access-logfile - agent_app:app"]

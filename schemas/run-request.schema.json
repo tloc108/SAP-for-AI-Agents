@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/tloc108/SAP-for-AI-Agents/schemas/run-request.schema.json",
+  "title": "SAP Run Request",
+  "description": "Body of POST /agent/run (SAP v1.0).",
+  "type": "object",
+  "required": ["objective"],
+  "properties": {
+    "objective": {
+      "description": "Natural-language task for the agent.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100000
+    },
+    "input": {
+      "description": "Optional structured input for the task.",
+      "type": "object"
+    },
+    "context": {
+      "description": "Optional caller context (conversation history, user locale, etc.).",
+      "type": "object"
+    },
+    "run_id": {
+      "description": "Optional caller-supplied idempotency / correlation id.",
+      "type": "string",
+      "maxLength": 128
+    }
+  },
+  "patternProperties": {
+    "^x-": {}
+  },
+  "additionalProperties": false
+}

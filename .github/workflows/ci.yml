@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: python sap_validate.py --no-color manifest manifest.yaml
+      - run: pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t sap-reference-agent .
+      - run: docker run -d --name agent -p 8080:8080 sap-reference-agent
+      - run: pip install -r requirements.txt
+      - run: |
+          for i in $(seq 1 20); do curl -fs localhost:8080/agent/health && break; sleep 1; done
+          python sap_validate.py --no-color agent http://localhost:8080

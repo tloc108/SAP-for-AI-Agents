@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/tloc108/SAP-for-AI-Agents/schemas/error.schema.json",
+  "title": "SAP Error Response",
+  "description": "Body returned with any non-2xx HTTP status (SAP v1.0).",
+  "type": "object",
+  "required": ["error"],
+  "properties": {
+    "error": { "$ref": "#/$defs/errorObject" }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "errorObject": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_request",
+            "unauthorized",
+            "not_found",
+            "method_not_allowed",
+            "unsupported_media_type",
+            "agent_error",
+            "timeout",
+            "internal_error"
+          ]
+        },
+        "message": { "type": "string" },
+        "details": {}
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,32 @@
+# Example: a LangChain-based agent wrapped in SAP.
+# Shows that the manifest is framework-agnostic: only `execution.framework` changes.
+protocol_version: "1.0.0"
+agent_id: "invoice-extractor"
+version: "1.2.0"
+display_name: "Invoice Extractor"
+description: "Extracts vendor, totals and line items from invoice PDFs and returns structured JSON."
+author:
+  name: "Example Corp"
+license: "MIT"
+tags: ["finance", "document-ai"]
+execution:
+  framework: "langchain"
+  entrypoint: "uvicorn server:app --host 0.0.0.0 --port 8080"
+  runtime_env: "python:3.12"
+  timeout_seconds: 120
+capabilities:
+  tools:
+    - name: "pdf_reader"
+      description: "Reads text and tables from a PDF given a URL."
+      schema:
+        type: "object"
+        properties:
+          url: {type: "string", format: "uri"}
+        required: ["url"]
+  input_types: ["application/json", "application/pdf"]
+  output_types: ["application/json"]
+  streaming: false
+auth:
+  type: "bearer"
+x-example-pricing:
+  per_run_usd: 0.02
